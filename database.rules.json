@@ -1,0 +1,17 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "rooms": {
+      "$room": {
+        ".read": "auth != null",
+        ".write": "auth != null && ((!data.exists() && newData.child('ownerUid').val() == auth.uid) || (data.exists() && data.child('ownerUid').val() == auth.uid))",
+        "queue": {
+          "$song": {
+            ".write": "auth != null && (( !data.exists() && newData.child('requestedBy').val() == auth.uid && newData.hasChildren(['videoId','title','artist','createdAt','requestedBy']) && newData.child('videoId').isString() && newData.child('videoId').val().length == 11 && newData.child('title').isString() && newData.child('title').val().length > 0 && newData.child('title').val().length <= 200 && newData.child('artist').isString() && newData.child('artist').val().length <= 120 && newData.child('createdAt').isNumber()) || (data.exists() && root.child('rooms').child($room).child('ownerUid').val() == auth.uid))"
+          }
+        }
+      }
+    }
+  }
+}

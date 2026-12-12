@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#071225">
+  <title>MY JUKEPD — ขอเพลงผ่าน QR</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://www.youtube.com/iframe_api"></script>
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <header class="topbar"><div class="brand"><span class="brand-mark">♪</span><span>MY JUKEPD</span></div><span id="connection" class="status">กำลังเชื่อมต่อ…</span></header>
+  <main>
+    <section id="setup" class="panel setup">
+      <p class="eyebrow">YOUR PRIVATE JUKEBOX</p><h1>เปิดห้องเพลงของคุณ</h1>
+      <p class="muted">สร้างห้อง แล้วแชร์ QR Code ให้เพื่อนสแกนเพื่อส่งเพลงเข้าคิว</p>
+      <button id="createRoom" class="primary">＋ สร้างห้องเพลง</button>
+      <p class="tiny">ต้องตั้งค่า Firebase ก่อนใช้งานจริง — ดูคู่มือใน README</p>
+    </section>
+
+    <section id="admin" class="hidden">
+      <div class="hero panel">
+        <div><p class="eyebrow">HOST CONTROL</p><h1>ห้องของคุณ</h1><p class="muted">รหัสห้อง <strong id="roomCode">——</strong></p></div>
+        <button id="closeRoom" class="secondary">ปิดห้อง</button>
+      </div>
+      <div class="grid">
+        <section class="panel qr-panel"><h2>สแกนเพื่อขอเพลง</h2><div id="qr" class="qr"></div><p class="muted tiny">ให้เพื่อนสแกน QR หรือส่งลิงก์นี้</p><button id="copyLink" class="secondary">คัดลอกลิงก์ห้อง</button></section>
+        <section class="panel player-panel"><h2>กำลังเล่น</h2><div id="player"></div><div id="nowTitle" class="now-title">ยังไม่มีเพลง</div><div class="controls"><button id="prev" class="secondary">ก่อนหน้า</button><button id="toggle" class="primary">เล่น / หยุด</button><button id="next" class="secondary">ข้ามเพลง</button></div></section>
+      </div>
+      <section class="panel"><div class="section-head"><h2>คิวเพลง</h2><span id="queueCount" class="pill">0 เพลง</span></div><div id="queue" class="queue empty">ยังไม่มีเพลงในคิว</div></section>
+    </section>
+
+    <section id="guest" class="hidden">
+      <section class="panel guest-head"><p class="eyebrow">REQUEST A SONG</p><h1>ส่งเพลงเข้าคิว</h1><p class="muted">ห้อง <strong id="guestRoom">——</strong></p></section>
+      <section class="panel"><label for="searchInput">ค้นหาเพลงจาก YouTube</label><div class="search-row"><input id="searchInput" placeholder="พิมพ์ชื่อเพลงหรือศิลปิน"><button id="searchBtn" class="primary">ค้นหา</button></div><div id="results" class="results"></div></section>
+      <section class="panel"><div class="section-head"><h2>คิวเพลงตอนนี้</h2><span id="guestCount" class="pill">0 เพลง</span></div><div id="guestQueue" class="queue empty">กำลังโหลดคิว…</div></section>
+    </section>
+    <div id="notice" class="notice hidden"></div>
+  </main>
+  <footer>MY JUKEPD <span>•</span> แชร์เพลงให้ทุกคนฟังด้วยกัน</footer>
+</body></html>

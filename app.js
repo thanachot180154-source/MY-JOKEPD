@@ -94,6 +94,11 @@ async function playNext(){
  if(player?.loadVideoById)player.loadVideoById(t.videoId);
 }
 window.onYouTubeIframeAPIReady=()=>{player=new YT.Player("player",{videoId:"",playerVars:{autoplay:0,controls:1,rel:0},events:{onStateChange:e=>{if(e.data===YT.PlayerState.ENDED)playNext();}}});};
+
+// ตรวจสอบและสร้าง YouTube Player หาก API โหลดเสร็จแล้ว
+if (window.YT && window.YT.Player && !player) {
+    window.onYouTubeIframeAPIReady();
+}
 if(roomFromUrl){
  if(ready){ensureUser().then(()=>get(ref(db,`rooms/${roomFromUrl}`))).then(s=>{if(!s.exists()){show("guest");$("guestRoom").textContent=roomFromUrl;notify("ไม่พบห้องนี้");return;}show("guest");$("guestRoom").textContent=roomFromUrl;listen(roomFromUrl);}).catch(e=>{show("guest");$("guestRoom").textContent=roomFromUrl;notify("เชื่อมต่อไม่ได้: "+e.message);});}
  else {show("guest");$("guestRoom").textContent=roomFromUrl;}
